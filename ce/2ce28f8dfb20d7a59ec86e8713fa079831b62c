@@ -1,0 +1,19 @@
+index.html
+  s_a4fd9f4ba34e80::t_58668484cf238b 59
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.3",
+  "base_commit_sha": "ce2ce28f8dfb20d7a59ec86e8713fa079831b62c",
+  "prompts": {},
+  "sessions": {
+    "s_a4fd9f4ba34e80": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1531bb87-9ee1-4733-8326-78c6cc75e4eb",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Djalma Araújo <djalma@nossomos.cc>"
+    }
+  }
+}
