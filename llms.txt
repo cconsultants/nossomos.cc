@@ -1,0 +1,35 @@
+# Code Consultants
+
+> Code Consultants (Code Consultants Tecnologia LTDA, Brazil, CNPJ 10.264.565/0001-30) is a software team with more than 17 years of experience that has worked with large tech companies. We build AI agents and software that do real work for businesses. No vibe-coding.
+
+We design, build and run AI agents plugged into the tools a business already uses: ERP, WhatsApp, Slack, email, bank and payment data. Behind the agents is a team that has built and kept stable large-scale apps across many tech stacks, with millions of dollars a year going through them.
+
+## What we do
+
+- Business agents on WhatsApp: teams ask in plain words, the agent answers from their systems and runs the task.
+- Agents over ERP and data: sales, stock, invoices and reports pulled live from the database.
+- Payments and bank links: bills, payments and bank statements matched up, with alerts when something is off.
+- Routines and reminders: reports and checks that run on a schedule and land in chat each morning.
+- Web and mobile apps: native iPhone and macOS apps, web apps and dashboards, with an agent inside.
+- Your own servers: agents and apps on servers the client owns, set up, watched and kept up to date.
+
+## Open source
+
+- [devmachine](https://mydevmachine.sh/): everything you need to run your own data center on any machine you own, with a built-in development environment. Fully customizable, and easy to connect to other apps and services.
+- [Amaz Shot](https://djalmaaraujo.github.io/amaz-shot/): free macOS menu bar screenshot app with annotation and uploads to your own S3 bucket.
+- [Claude Usage Menubar](https://djalmaaraujo.github.io/claude-usage-menubar/): check Claude plan usage from the macOS menu bar.
+- [PR Menubar](https://github.com/djalmaaraujo/pr-menubar): GitHub pull requests you opened, and their status, in the macOS menu bar.
+- [piper](https://github.com/djalmaaraujo/piper): stream any command's output live over HTTP, on a LAN or through Tailscale.
+- [fetch-nfe](https://github.com/djalmaaraujo/fetch-nfe): downloads Brazilian NF-e straight from SEFAZ for many companies at once and makes DANFE PDFs.
+- [AgentOS Control Plane](https://github.com/djalmaaraujo/agentos-control-plane): self-hosted control panel for Agno AgentOS.
+
+## Clients
+
+Automattic, LeadVantage, Linkana, All4kids School.
+
+## Contact
+
+- Email: weare@nossomos.cc
+- WhatsApp: +55 81 98980-0660
+- Website: https://nossomos.cc/
+- GitHub: https://github.com/cconsultants
