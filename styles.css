@@ -120,6 +120,8 @@ header nav a:hover { color: var(--ink); }
   letter-spacing: -.045em;
 }
 
+.hero h1 .eyebrow { display: block; margin-bottom: 1rem; font-weight: 400; line-height: 1.6; }
+
 .hero h1 s { color: var(--muted); text-decoration-thickness: 3px; }
 
 .hero .sub {
