@@ -25,7 +25,7 @@ We design, build and run AI agents plugged into the tools a business already use
 
 ## Clients
 
-Automattic, LeadVantage, Linkana, All4kids School.
+Automattic, LeadVantage, Linkana, All4kids School, Lean Contabilidade.
 
 ## Contact
 
