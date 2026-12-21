@@ -1,0 +1,31 @@
+designsystem/index.html
+  s_43b9f67328a6fb::t_727d0b8d5ad806 1-311
+designsystem/theme.css
+  s_43b9f67328a6fb::t_0a04701dede5f2 1-434
+designsystem/.gitignore
+  s_43b9f67328a6fb::t_f9a6e8d860648e 1
+designsystem/build.css
+  s_43b9f67328a6fb::t_8a39be20300eed 1-3
+designsystem/ds.css
+  s_43b9f67328a6fb::t_b8202fdaa9f9d1 1-2
+designsystem/package-lock.json
+  s_43b9f67328a6fb::t_18fe476f817bde 1-1138
+designsystem/package.json
+  s_43b9f67328a6fb::t_3857b3d987e649 1-12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "642a7bccb2cf80f34bcc575cec1f9e368c68bfda",
+  "prompts": {},
+  "sessions": {
+    "s_43b9f67328a6fb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5ee5fcae-dff1-4c98-b43e-fb281b47f995",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Djalma Araújo <djalma@nossomos.cc>"
+    }
+  }
+}
