@@ -207,13 +207,13 @@ html { scroll-snap-type: y proximity; }
   -webkit-mask: url("/images/clients/leadvantage.png") center / contain no-repeat;
 }
 
-.logo-all4kids {
+.logo-crm4-mark {
   display: block;
-  width: 72px;
-  height: 32px;
+  width: 30px;
+  height: 22px;
   background: currentColor;
-  mask: url("/images/clients/all4kids.png") center / contain no-repeat;
-  -webkit-mask: url("/images/clients/all4kids.png") center / contain no-repeat;
+  mask: url("/images/clients/crm4-school.png") center / contain no-repeat;
+  -webkit-mask: url("/images/clients/crm4-school.png") center / contain no-repeat;
 }
 
 @media (max-width: 560px) {
@@ -222,7 +222,6 @@ html { scroll-snap-type: y proximity; }
   .logos .logo-linkana { width: 112px; height: 18px; }
   .logos .logo-lean { width: 84px; height: 30px; }
   .logo-leadvantage { width: 92px; height: 18px; }
-  .logo-all4kids { width: 63px; height: 28px; }
 }
 
 section { padding-block: 5rem; }
