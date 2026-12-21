@@ -1,0 +1,27 @@
+designsystem/ds.css
+  s_43b9f67328a6fb::t_a0a2c96d7fa826 2
+designsystem/ds.js
+  s_43b9f67328a6fb::t_f8a34ceefb0d56 1-75
+designsystem/icons.svg
+  s_43b9f67328a6fb::t_8cf69b7eb1f74d 1-21
+designsystem/index.html
+  s_43b9f67328a6fb::t_0f48fc2a050a1f 14-15,24-40,42-48,51,54,74,83,91-93,183,195,206,215,226,258,272,281,288-414,421,437-462,464,467-471
+designsystem/theme.css
+  s_43b9f67328a6fb::t_5271b915f3a164 28,34-35,265,439-1040
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5995a20678c0a2dd490ddfdf55df1c3c27b25cea",
+  "prompts": {},
+  "sessions": {
+    "s_43b9f67328a6fb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5ee5fcae-dff1-4c98-b43e-fb281b47f995",
+        "model": "unknown"
+      },
+      "human_author": "Djalma Araújo <djalma@nossomos.cc>"
+    }
+  }
+}
