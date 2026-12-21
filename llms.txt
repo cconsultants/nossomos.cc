@@ -13,6 +13,11 @@ We design, build and run AI agents plugged into the tools a business already use
 - Web and mobile apps: native iPhone and macOS apps, web apps and dashboards, with an agent inside.
 - Your own servers: agents and apps on servers the client owns, set up, watched and kept up to date.
 
+## Products
+
+- [Emissor NFE](https://emissornfe.dev/): Brazilian service invoices (NFS-e) by API, web panel or AI assistant (MCP). Pay per invoice, no monthly fee.
+- [Amazshot](https://amazshot.cloud/): free Mac screenshot app, with Amazshot Cloud for share links.
+
 ## Open source
 
 - [devmachine](https://mydevmachine.sh/): everything you need to run your own data center on any machine you own, with a built-in development environment. Fully customizable, and easy to connect to other apps and services.
