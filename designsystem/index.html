@@ -11,7 +11,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/designsystem/ds.css?v=1">
+    <link rel="stylesheet" href="/designsystem/ds.css?v=2">
+    <script src="/designsystem/ds.js?v=2" defer></script>
     <script>
       try {
         const stored = localStorage.getItem("ds-theme");
@@ -20,24 +21,37 @@
     </script>
   </head>
   <body>
-    <header class="border-b border-line">
-      <div class="frame flex h-16 items-center justify-between gap-4">
-        <a class="flex items-center gap-2 text-xl font-semibold tracking-tight" href="/">
-          <img src="/favicon-32x32.png" alt="" width="28" height="28">Code Consultants
-        </a>
-        <nav class="flex items-center gap-1 text-sm" aria-label="Sections">
-          <a class="hidden px-3 py-1.5 text-muted hover:text-ink sm:block" href="#install">Install</a>
-          <a class="hidden px-3 py-1.5 text-muted hover:text-ink sm:block" href="#color">Color</a>
-          <a class="hidden px-3 py-1.5 text-muted hover:text-ink sm:block" href="#type">Type</a>
-          <a class="hidden px-3 py-1.5 text-muted hover:text-ink sm:block" href="#components">Components</a>
-          <button class="btn btn-ghost btn-sm ml-2" type="button" id="theme-toggle" aria-label="Switch between light and dark">Theme</button>
-        </nav>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="frame site-header-bar">
+        <a class="brand" href="/"><img src="/favicon-32x32.png" alt="" width="28" height="28">Code Consultants</a>
+        <div class="flex items-center gap-2">
+          <nav class="site-nav" aria-label="Main">
+            <a class="nav-link" href="#install">Install</a>
+            <a class="nav-link" href="#color">Color</a>
+            <a class="nav-link" href="#type">Type</a>
+            <a class="nav-link" href="#components">Components</a>
+            <a class="nav-link" href="#icons">Icons</a>
+          </nav>
+          <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch between light and dark">
+            <svg class="icon icon-sm icon-moon" aria-hidden="true"><use href="/designsystem/icons.svg#moon"/></svg><svg class="icon icon-sm icon-sun" aria-hidden="true"><use href="/designsystem/icons.svg#sun"/></svg>
+          </button>
+          <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+        </div>
       </div>
+      <nav class="site-nav-mobile" id="mobile-nav" aria-label="Main" hidden>
+        <a class="nav-link" href="#install">Install</a>
+        <a class="nav-link" href="#color">Color</a>
+        <a class="nav-link" href="#type">Type</a>
+        <a class="nav-link" href="#components">Components</a>
+        <a class="nav-link" href="#icons">Icons</a>
+      </nav>
     </header>
 
-    <main>
+    <main id="main">
       <div class="grid-backdrop">
         <div class="frame py-24 sm:py-32">
+          <a class="pill mb-7" href="#components"><span class="pill-new">New</span>Icons, tabs, FAQ and more parts →</a>
           <p class="eyebrow mb-4">Design system · Tailwind CSS v4</p>
           <h1 class="text-display max-w-4xl">One look for everything we build.</h1>
           <p class="lead mt-7 text-lg">The colors, type and components behind nossomos.cc and mydevmachine.sh, in one file you can drop into any project.</p>
@@ -57,7 +71,7 @@
             <div class="min-w-0">
               <h3 class="text-heading mb-1">With Tailwind v4</h3>
               <p class="mb-4 text-sm text-muted">You get every Tailwind utility, plus our tokens and components.</p>
-              <pre class="terminal"><span class="terminal-prompt">$</span> curl -o src/theme.css https://nossomos.cc/designsystem/theme.css
+              <pre class="terminal" data-copy><span class="terminal-prompt">$</span> curl -o src/theme.css https://nossomos.cc/designsystem/theme.css
 
 <span class="terminal-comment">/* your main stylesheet */</span>
 @import "tailwindcss";
@@ -66,13 +80,16 @@
             <div class="min-w-0">
               <h3 class="text-heading mb-1">Without a build</h3>
               <p class="mb-4 text-sm text-muted">You get the tokens, the components and the few utilities this page uses.</p>
-              <pre class="terminal"><span class="terminal-comment">&lt;!-- in the head --&gt;</span>
+              <pre class="terminal" data-copy><span class="terminal-comment">&lt;!-- in the head --&gt;</span>
 &lt;link rel="stylesheet"
   href="https://nossomos.cc/designsystem/ds.css"&gt;</pre>
             </div>
           </div>
           <div class="callout mt-6">
             <p class="text-sm">Dark mode follows the system. To force one, set <code class="code">data-theme="dark"</code> or <code class="code">data-theme="light"</code> on <code class="code">&lt;html&gt;</code>. Load Inter (300 to 700) yourself; the theme only names it.</p>
+          </div>
+          <div class="callout mt-3">
+            <p class="text-sm">Tabs, the mobile menu, the copy button, the theme switch and the image viewer need <code class="code">/designsystem/ds.js</code>. Icons come from <code class="code">/designsystem/icons.svg</code>; copy that file into your project, because a browser will not load it from another domain.</p>
           </div>
         </div>
       </section>
@@ -163,7 +180,7 @@
 
           <div class="flex flex-col gap-14">
             <div>
-              <p class="label mb-4">Buttons · btn, btn-primary, btn-ghost, btn-outline, btn-danger, btn-sm</p>
+              <p class="label mb-4">Buttons · from both sites · btn, btn-primary, btn-ghost, btn-outline, btn-danger, btn-sm</p>
               <div class="flex flex-wrap items-center gap-2.5">
                 <button class="btn btn-primary" type="button">Talk to us</button>
                 <button class="btn btn-ghost" type="button">See what we do</button>
@@ -175,7 +192,7 @@
             </div>
 
             <div>
-              <p class="label mb-4">Badges · badge, badge-success, badge-warning, badge-danger, badge-accent</p>
+              <p class="label mb-4">Badges · new here · badge, badge-success, badge-warning, badge-danger, badge-accent</p>
               <div class="flex flex-wrap items-center gap-2.5">
                 <span class="badge">Idle</span>
                 <span class="badge badge-success">Running</span>
@@ -186,7 +203,7 @@
             </div>
 
             <div>
-              <p class="label mb-4">Cards · grid-cards with card</p>
+              <p class="label mb-4">Cards · from both sites · grid-cards with card</p>
               <div class="grid-cards">
                 <div class="card"><span class="tag">Agents</span><h3 class="text-heading">Business agents on WhatsApp</h3><p class="text-sm text-muted">Your team asks in plain words. The agent answers from your systems.</p></div>
                 <div class="card"><span class="tag">Finance</span><h3 class="text-heading">Payments and bank links</h3><p class="text-sm text-muted">Bills, payments and statements matched up, with alerts.</p></div>
@@ -195,7 +212,7 @@
             </div>
 
             <div>
-              <p class="label mb-4">Panel · panel</p>
+              <p class="label mb-4">Panel · from nossomos.cc · panel</p>
               <div class="panel flex flex-wrap items-center justify-between gap-6">
                 <h3 class="text-title">Have a job for an agent?</h3>
                 <div class="flex flex-wrap gap-2.5">
@@ -206,7 +223,7 @@
             </div>
 
             <div>
-              <p class="label mb-4">Forms · field, label, input, hint, check</p>
+              <p class="label mb-4">Forms · new here · field, label, input, hint, check</p>
               <form class="grid max-w-3xl gap-5 md:grid-cols-2" onsubmit="return false">
                 <div class="field">
                   <label class="label" for="demo-name">Name</label>
@@ -238,7 +255,7 @@
             </div>
 
             <div>
-              <p class="label mb-4">Table · table</p>
+              <p class="label mb-4">Table · from the mydevmachine.sh docs · table</p>
               <div class="overflow-x-auto">
                 <table class="table">
                   <thead><tr><th>Machine</th><th>Workspaces</th><th>Status</th></tr></thead>
@@ -252,7 +269,7 @@
             </div>
 
             <div>
-              <p class="label mb-4">Callouts · callout, callout-warning, callout-danger</p>
+              <p class="label mb-4">Callouts · new here · callout, callout-warning, callout-danger</p>
               <div class="flex flex-col gap-3">
                 <div class="callout"><p class="text-sm">A note the reader should not miss.</p></div>
                 <div class="callout callout-warning"><p class="text-sm">This needs a manual step after a rebuild.</p></div>
@@ -261,20 +278,147 @@
             </div>
 
             <div>
-              <p class="label mb-4">Terminal · terminal, terminal-prompt, terminal-comment</p>
+              <p class="label mb-4">Terminal · from nossomos.cc · terminal, terminal-prompt, terminal-comment</p>
               <pre class="terminal"><span class="terminal-comment"># one machine, a workspace per project</span>
 <span class="terminal-prompt">$</span> devmachine machines add --address vps.example.com
 <span class="terminal-prompt">$</span> devmachine packages add docker
 <span class="terminal-prompt">$</span> devmachine sync
 <span class="terminal-comment">✓ live in seconds</span></pre>
             </div>
+            <div>
+              <p class="label mb-4">Terminal window · from mydevmachine.sh · terminal-window, terminal-titlebar, terminal-dot, terminal-body, terminal-cursor</p>
+              <div class="terminal-window">
+                <div class="terminal-titlebar"><span class="terminal-dot"></span><span class="terminal-dot"></span><span class="terminal-dot"></span><span class="terminal-title">dev@main</span></div>
+                <pre class="terminal-body"><span class="terminal-prompt">$</span> devmachine workspaces list
+<span class="terminal-out">site     2 sessions   running
+api      1 session    idle</span>
+<span class="terminal-prompt">$</span> <span class="terminal-cursor"></span></pre>
+              </div>
+            </div>
+
+            <div>
+              <p class="label mb-4">Pill · from mydevmachine.sh · pill, pill-new</p>
+              <a class="pill" href="#components"><span class="pill-new">New</span>Rebuild a dead machine in one command →</a>
+            </div>
+
+            <div>
+              <p class="label mb-4">Tabs · from mydevmachine.sh · tabs, tab, tab-panels · needs ds.js</p>
+              <div class="max-w-3xl">
+                <div class="tabs" role="tablist" aria-label="Install method">
+                  <button class="tab" type="button" role="tab" id="tab-mac" aria-controls="panel-mac" aria-selected="true">macOS</button>
+                  <button class="tab" type="button" role="tab" id="tab-linux" aria-controls="panel-linux" aria-selected="false" tabindex="-1">Linux</button>
+                  <button class="tab" type="button" role="tab" id="tab-wsl" aria-controls="panel-wsl" aria-selected="false" tabindex="-1">WSL</button>
+                </div>
+                <div class="tab-panels">
+                  <div role="tabpanel" id="panel-mac" aria-labelledby="tab-mac"><pre class="terminal"><span class="terminal-prompt">$</span> brew install devmachine</pre></div>
+                  <div role="tabpanel" id="panel-linux" aria-labelledby="tab-linux" data-inactive><pre class="terminal"><span class="terminal-prompt">$</span> curl -fsSL https://mydevmachine.sh/install | sh</pre></div>
+                  <div role="tabpanel" id="panel-wsl" aria-labelledby="tab-wsl" data-inactive><pre class="terminal"><span class="terminal-comment"># inside your WSL distro</span>
+<span class="terminal-prompt">$</span> curl -fsSL https://mydevmachine.sh/install | sh</pre></div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <p class="label mb-4">FAQ · from mydevmachine.sh · faq-item, faq-summary, faq-num, faq-question, faq-icon, faq-answer</p>
+              <div class="max-w-3xl">
+                <details class="faq-item" name="faq" open>
+                  <summary class="faq-summary"><span class="faq-num" aria-hidden="true">01</span><span class="faq-question">Does it need JavaScript?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+                  <div class="faq-answer"><p>No. It is a plain <code class="code">details</code> element. Give every item the same <code class="code">name</code> and only one stays open.</p></div>
+                </details>
+                <details class="faq-item" name="faq">
+                  <summary class="faq-summary"><span class="faq-num" aria-hidden="true">02</span><span class="faq-question">Can I change a component?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+                  <div class="faq-answer"><p>Yes. Add a Tailwind utility next to the class and the utility wins.</p></div>
+                </details>
+                <details class="faq-item" name="faq">
+                  <summary class="faq-summary"><span class="faq-num" aria-hidden="true">03</span><span class="faq-question">Where do new parts go?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+                  <div class="faq-answer"><p>In <code class="code">theme.css</code>, with an example on this page.</p></div>
+                </details>
+              </div>
+            </div>
+
+            <div>
+              <p class="label mb-4">Logo row · from nossomos.cc · logos</p>
+              <ul class="logos">
+                <li class="gap-2"><svg class="icon" aria-hidden="true"><use href="/designsystem/icons.svg#layers"/></svg><span class="font-semibold tracking-tight">Northwind</span></li>
+                <li class="gap-2"><svg class="icon" aria-hidden="true"><use href="/designsystem/icons.svg#globe"/></svg><span class="font-semibold tracking-tight">Globex</span></li>
+                <li class="gap-2"><svg class="icon" aria-hidden="true"><use href="/designsystem/icons.svg#shield"/></svg><span class="font-semibold tracking-tight">Initech</span></li>
+                <li class="gap-2"><svg class="icon" aria-hidden="true"><use href="/designsystem/icons.svg#server"/></svg><span class="font-semibold tracking-tight">Umbra</span></li>
+              </ul>
+              <p class="hint mt-3">Draw each logo with <code class="code">fill="currentColor"</code> so it takes the muted color in both themes.</p>
+            </div>
+
+            <div>
+              <p class="label mb-4">Image viewer · from mydevmachine.sh · shot, shot-viewer · needs ds.js</p>
+              <a class="shot max-w-sm" href="/images/og.png" data-shot="shot-viewer"><img src="/images/og.png" alt="The nossomos.cc share image" width="1200" height="630" loading="lazy"></a>
+              <p class="hint mt-3">Click the image. Esc or a click outside closes it.</p>
+            </div>
+
+            <div>
+              <p class="label mb-4">Page header and footer · from both sites · site-header, brand, site-nav, nav-link, nav-toggle, site-footer, footer-grid, footer-col, footer-head</p>
+              <p class="max-w-2xl text-sm text-muted">This page uses both. The header sticks to the top and swaps the links for a Menu button under 768px. The footer has one wide column and three link columns. A <code class="code">skip-link</code> comes first for keyboard users: press Tab on a fresh load to see it.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="icons" class="border-t border-line py-20">
+        <div class="frame">
+          <p class="eyebrow mb-4">06 / Icons</p>
+          <h2 class="text-title mb-4">Thin lines, one weight.</h2>
+          <p class="lead mb-10">The set from the mydevmachine.sh guides, plus the ones every interface needs. Each is a 24px line drawing with a 1.6 stroke that takes the text color. To add one, keep those three things.</p>
+          <div class="grid-cards grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))]">
+            <div class="card items-center text-center"><svg class="icon" aria-hidden="true"><use href="/designsystem/icons.svg#flag"/></svg><span class="font-mono text-xs text-muted">flag</span></div><div class="card items-center text-center"><svg class="icon" aria-hidden="true"><use href="/designsystem/icons.svg#layers"/></svg><span class="font-mono text-xs text-muted">layers</span></div><div class="card items-center text-center"><svg class="icon" aria-hidden="true"><use href="/designsystem/icons.svg#agent"/></svg><span class="font-mono text-xs text-muted">agent</span></div><div class="card items-center text-center"><svg class="icon" aria-hidden="true"><use href="/designsystem/icons.svg#globe"/></svg><span class="font-mono text-xs text-muted">globe</span></div><div class="card items-center text-center"><svg class="icon" aria-hidden="true"><use href="/designsystem/icons.svg#network"/></svg><span class="font-mono text-xs text-muted">network</span></div><div class="card items-center text-center"><svg class="icon" aria-hidden="true"><use href="/designsystem/icons.svg#shield"/></svg><span class="font-mono text-xs text-muted">shield</span></div><div class="card items-center text-center"><svg class="icon" aria-hidden="true"><use href="/designsystem/icons.svg#book"/></svg><span class="font-mono text-xs text-muted">book</span></div><div class="card items-center text-center"><svg class="icon" aria-hidden="true"><use href="/designsystem/icons.svg#terminal"/></svg><span class="font-mono text-xs text-muted">terminal</span></div><div class="card items-center text-center"><svg class="icon" aria-hidden="true"><use href="/designsystem/icons.svg#server"/></svg><span class="font-mono text-xs text-muted">server</span></div><div class="card items-center text-center"><svg class="icon" aria-hidden="true"><use href="/designsystem/icons.svg#search"/></svg><span class="font-mono text-xs text-muted">search</span></div><div class="card items-center text-center"><svg class="icon" aria-hidden="true"><use href="/designsystem/icons.svg#menu"/></svg><span class="font-mono text-xs text-muted">menu</span></div><div class="card items-center text-center"><svg class="icon" aria-hidden="true"><use href="/designsystem/icons.svg#close"/></svg><span class="font-mono text-xs text-muted">close</span></div><div class="card items-center text-center"><svg class="icon" aria-hidden="true"><use href="/designsystem/icons.svg#plus"/></svg><span class="font-mono text-xs text-muted">plus</span></div><div class="card items-center text-center"><svg class="icon" aria-hidden="true"><use href="/designsystem/icons.svg#check"/></svg><span class="font-mono text-xs text-muted">check</span></div><div class="card items-center text-center"><svg class="icon" aria-hidden="true"><use href="/designsystem/icons.svg#copy"/></svg><span class="font-mono text-xs text-muted">copy</span></div><div class="card items-center text-center"><svg class="icon" aria-hidden="true"><use href="/designsystem/icons.svg#arrow-right"/></svg><span class="font-mono text-xs text-muted">arrow-right</span></div><div class="card items-center text-center"><svg class="icon" aria-hidden="true"><use href="/designsystem/icons.svg#external"/></svg><span class="font-mono text-xs text-muted">external</span></div><div class="card items-center text-center"><svg class="icon" aria-hidden="true"><use href="/designsystem/icons.svg#moon"/></svg><span class="font-mono text-xs text-muted">moon</span></div><div class="card items-center text-center"><svg class="icon" aria-hidden="true"><use href="/designsystem/icons.svg#sun"/></svg><span class="font-mono text-xs text-muted">sun</span></div>
+          </div>
+          <pre class="terminal mt-6" data-copy>&lt;svg class="icon" aria-hidden="true"&gt;
+  &lt;use href="/designsystem/icons.svg#agent"/&gt;
+&lt;/svg&gt;</pre>
+          <p class="hint mt-3">Add <code class="code">icon-sm</code> for the 16px size.</p>
+        </div>
+      </section>
+
+      <section id="text" class="border-t border-line py-20">
+        <div class="frame">
+          <p class="eyebrow mb-4">07 / Long text</p>
+          <h2 class="text-title mb-4">For docs and articles.</h2>
+          <p class="lead mb-10">From the mydevmachine.sh docs. Wrap rendered Markdown in <code class="code">.prose-doc</code> and plain tags get the right look.</p>
+          <div class="panel">
+            <div class="prose-doc max-w-3xl">
+              <h2>Add a workspace</h2>
+              <p>A workspace is one project on a machine, with its own user and files. Read <a href="#text">the guide</a> first, then run <code>devmachine workspaces add</code>.</p>
+              <ul>
+                <li>One workspace per project.</li>
+                <li>Each one has its own logins.</li>
+              </ul>
+              <pre>$ devmachine workspaces add site --machine main</pre>
+              <blockquote>Nothing changes on the machine until you run sync.</blockquote>
+              <h3>Options</h3>
+              <table>
+                <thead><tr><th>Flag</th><th>What it does</th></tr></thead>
+                <tbody>
+                  <tr><td><code>--machine</code></td><td>Where the workspace lives</td></tr>
+                  <tr><td><code>--packages</code></td><td>What to install in it</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="backdrops" class="border-t border-line py-20">
+        <div class="frame">
+          <p class="eyebrow mb-4">08 / Backdrops</p>
+          <h2 class="text-title mb-4">Two quiet backgrounds.</h2>
+          <p class="lead mb-10">For a hero, never for a whole page. Both fade out at the edges.</p>
+          <div class="grid gap-6 md:grid-cols-2">
+            <div class="grid-backdrop border border-line p-8"><span class="tag">From nossomos.cc</span><h3 class="text-title mt-2">grid-backdrop</h3><p class="mt-24 text-sm text-muted">Crossed diagonal lines, strongest on the right.</p></div>
+            <div class="dot-backdrop border border-line p-8"><span class="tag">From mydevmachine.sh</span><h3 class="text-title mt-2">dot-backdrop</h3><p class="mt-24 text-sm text-muted">A dot grid that drifts slowly, strongest in the middle.</p></div>
           </div>
         </div>
       </section>
 
       <section class="dark-band py-20">
         <div class="frame">
-          <p class="eyebrow mb-4">06 / Dark band</p>
+          <p class="eyebrow mb-4">09 / Dark band</p>
           <h2 class="text-title mb-4">A dark section on any page.</h2>
           <p class="lead mb-10">Wrap a section in <code class="code">.dark-band</code>. Every token inside it takes its dark value, so the same components just work.</p>
           <div class="grid-cards mb-8">
@@ -290,22 +434,40 @@
       </section>
     </main>
 
-    <footer class="border-t border-line py-8 text-[13px] text-muted">
-      <div class="frame flex flex-wrap justify-between gap-4">
-        <p>Code Consultants design system · built on Tailwind CSS v4</p>
-        <p><a class="link" href="/">nossomos.cc</a> · <a class="link" href="https://mydevmachine.sh/">mydevmachine.sh</a></p>
+    <footer class="site-footer">
+      <div class="frame footer-grid">
+        <div class="footer-col">
+          <a class="brand" href="/"><img src="/favicon-32x32.png" alt="" width="28" height="28">Code Consultants</a>
+          <p class="max-w-xs text-muted">The design system behind our sites and products, built on Tailwind CSS v4.</p>
+        </div>
+        <div class="footer-col">
+          <p class="footer-head">Files</p>
+          <a href="/designsystem/theme.css">theme.css</a>
+          <a href="/designsystem/ds.css">ds.css</a>
+          <a href="/designsystem/ds.js">ds.js</a>
+          <a href="/designsystem/icons.svg">icons.svg</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-head">On this page</p>
+          <a href="#color">Color</a>
+          <a href="#type">Type</a>
+          <a href="#components">Components</a>
+          <a href="#icons">Icons</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-head">Built from</p>
+          <a href="/">nossomos.cc</a>
+          <a href="https://mydevmachine.sh/">mydevmachine.sh</a>
+          <a href="https://tailwindcss.com/">Tailwind CSS</a>
+        </div>
       </div>
+      <div class="frame footer-note">Code Consultants design system</div>
     </footer>
 
-    <script>
-      document.getElementById("theme-toggle").addEventListener("click", () => {
-        const root = document.documentElement;
-        const systemDark = matchMedia("(prefers-color-scheme: dark)").matches;
-        const current = root.dataset.theme || (systemDark ? "dark" : "light");
-        const next = current === "dark" ? "light" : "dark";
-        root.dataset.theme = next;
-        try { localStorage.setItem("ds-theme", next); } catch {}
-      });
-    </script>
+    <dialog class="shot-viewer" id="shot-viewer" aria-label="Image viewer">
+      <form class="shot-viewer-close" method="dialog"><button class="btn btn-ghost btn-sm" type="submit">Close</button></form>
+      <img alt="">
+    </dialog>
+
   </body>
 </html>
