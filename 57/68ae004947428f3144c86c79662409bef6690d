@@ -1,0 +1,19 @@
+designsystem/index.html
+  s_43b9f67328a6fb::t_2290f57b00f7b4 7,57,458,461,464
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5768ae004947428f3144c86c79662409bef6690d",
+  "prompts": {},
+  "sessions": {
+    "s_43b9f67328a6fb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5ee5fcae-dff1-4c98-b43e-fb281b47f995",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Djalma Araújo <djalma@nossomos.cc>"
+    }
+  }
+}
