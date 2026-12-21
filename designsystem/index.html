@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Design system — Code Consultants</title>
+    <meta name="description" content="The tokens and components behind nossomos.cc and mydevmachine.sh, built on Tailwind CSS v4.">
+    <link rel="canonical" href="https://nossomos.cc/designsystem/">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/designsystem/ds.css?v=1">
+    <script>
+      try {
+        const stored = localStorage.getItem("ds-theme");
+        if (stored) document.documentElement.dataset.theme = stored;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <header class="border-b border-line">
+      <div class="frame flex h-16 items-center justify-between gap-4">
+        <a class="flex items-center gap-2 text-xl font-semibold tracking-tight" href="/">
+          <img src="/favicon-32x32.png" alt="" width="28" height="28">Code Consultants
+        </a>
+        <nav class="flex items-center gap-1 text-sm" aria-label="Sections">
+          <a class="hidden px-3 py-1.5 text-muted hover:text-ink sm:block" href="#install">Install</a>
+          <a class="hidden px-3 py-1.5 text-muted hover:text-ink sm:block" href="#color">Color</a>
+          <a class="hidden px-3 py-1.5 text-muted hover:text-ink sm:block" href="#type">Type</a>
+          <a class="hidden px-3 py-1.5 text-muted hover:text-ink sm:block" href="#components">Components</a>
+          <button class="btn btn-ghost btn-sm ml-2" type="button" id="theme-toggle" aria-label="Switch between light and dark">Theme</button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="grid-backdrop">
+        <div class="frame py-24 sm:py-32">
+          <p class="eyebrow mb-4">Design system · Tailwind CSS v4</p>
+          <h1 class="text-display max-w-4xl">One look for everything we build.</h1>
+          <p class="lead mt-7 text-lg">The colors, type and components behind nossomos.cc and mydevmachine.sh, in one file you can drop into any project.</p>
+          <div class="mt-9 flex flex-wrap gap-2.5">
+            <a class="btn btn-primary" href="#install">Start using it</a>
+            <a class="btn btn-ghost" href="/designsystem/theme.css">Read theme.css</a>
+          </div>
+        </div>
+      </div>
+
+      <section id="install" class="border-t border-line py-20">
+        <div class="frame">
+          <p class="eyebrow mb-4">01 / Install</p>
+          <h2 class="text-title mb-4">Two ways in.</h2>
+          <p class="lead mb-10">A project that already runs Tailwind takes the theme file. A plain HTML page links the built stylesheet.</p>
+          <div class="grid gap-6 md:grid-cols-2">
+            <div class="min-w-0">
+              <h3 class="text-heading mb-1">With Tailwind v4</h3>
+              <p class="mb-4 text-sm text-muted">You get every Tailwind utility, plus our tokens and components.</p>
+              <pre class="terminal"><span class="terminal-prompt">$</span> curl -o src/theme.css https://nossomos.cc/designsystem/theme.css
+
+<span class="terminal-comment">/* your main stylesheet */</span>
+@import "tailwindcss";
+@import "./theme.css";</pre>
+            </div>
+            <div class="min-w-0">
+              <h3 class="text-heading mb-1">Without a build</h3>
+              <p class="mb-4 text-sm text-muted">You get the tokens, the components and the few utilities this page uses.</p>
+              <pre class="terminal"><span class="terminal-comment">&lt;!-- in the head --&gt;</span>
+&lt;link rel="stylesheet"
+  href="https://nossomos.cc/designsystem/ds.css"&gt;</pre>
+            </div>
+          </div>
+          <div class="callout mt-6">
+            <p class="text-sm">Dark mode follows the system. To force one, set <code class="code">data-theme="dark"</code> or <code class="code">data-theme="light"</code> on <code class="code">&lt;html&gt;</code>. Load Inter (300 to 700) yourself; the theme only names it.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="color" class="border-t border-line py-20">
+        <div class="frame">
+          <p class="eyebrow mb-4">02 / Color</p>
+          <h2 class="text-title mb-4">Warm paper, near-black ink, one blue.</h2>
+          <p class="lead mb-10">Each token holds a light and a dark value and flips on its own. Use the token, never the hex: <code class="code">bg-canvas</code>, <code class="code">text-muted</code>, <code class="code">border-line</code>.</p>
+
+          <div class="grid-cards">
+            <div class="bg-card"><div class="h-20 border-b border-line bg-canvas"></div><div class="p-4"><p class="font-mono text-sm">canvas</p><p class="text-sm text-muted">Page background</p><p class="mt-1 font-mono text-xs text-muted">#f5f5f2 · #050505</p></div></div>
+            <div class="bg-card"><div class="h-20 border-b border-line bg-card"></div><div class="p-4"><p class="font-mono text-sm">card</p><p class="text-sm text-muted">Raised surface</p><p class="mt-1 font-mono text-xs text-muted">#ffffff · #0f0f0f</p></div></div>
+            <div class="bg-card"><div class="h-20 border-b border-line bg-sunken"></div><div class="p-4"><p class="font-mono text-sm">sunken</p><p class="text-sm text-muted">Code, table heads, hover</p><p class="mt-1 font-mono text-xs text-muted">#ececea · #1a1a1a</p></div></div>
+            <div class="bg-card"><div class="h-20 border-b border-line bg-ink"></div><div class="p-4"><p class="font-mono text-sm">ink</p><p class="text-sm text-muted">Text, primary buttons</p><p class="mt-1 font-mono text-xs text-muted">#0f141a · #f5f5f2</p></div></div>
+            <div class="bg-card"><div class="h-20 border-b border-line bg-muted"></div><div class="p-4"><p class="font-mono text-sm">muted</p><p class="text-sm text-muted">Secondary text, labels</p><p class="mt-1 font-mono text-xs text-muted">#656871 · #9a9a9a</p></div></div>
+            <div class="bg-card"><div class="h-20 border-b border-line bg-line"></div><div class="p-4"><p class="font-mono text-sm">line</p><p class="text-sm text-muted">Every border</p><p class="mt-1 font-mono text-xs text-muted">#dedee3 · #292929</p></div></div>
+            <div class="bg-card"><div class="h-20 border-b border-line bg-accent"></div><div class="p-4"><p class="font-mono text-sm">accent</p><p class="text-sm text-muted">Tags, focus, links that matter</p><p class="mt-1 font-mono text-xs text-muted">#1d62a8 · #5aa9e6</p></div></div>
+            <div class="bg-card"><div class="h-20 border-b border-line bg-success"></div><div class="p-4"><p class="font-mono text-sm">success</p><p class="text-sm text-muted">It worked</p><p class="mt-1 font-mono text-xs text-muted">#1a7f37 · #28c840</p></div></div>
+            <div class="bg-card"><div class="h-20 border-b border-line bg-warning"></div><div class="p-4"><p class="font-mono text-sm">warning</p><p class="text-sm text-muted">Needs a look</p><p class="mt-1 font-mono text-xs text-muted">#9a6700 · #e3b341</p></div></div>
+            <div class="bg-card"><div class="h-20 border-b border-line bg-danger"></div><div class="p-4"><p class="font-mono text-sm">danger</p><p class="text-sm text-muted">Errors, destructive actions</p><p class="mt-1 font-mono text-xs text-muted">#c62828 · #ff6b6b</p></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="type" class="border-t border-line py-20">
+        <div class="frame">
+          <p class="eyebrow mb-4">03 / Type</p>
+          <h2 class="text-title mb-4">Light headlines, mono labels.</h2>
+          <p class="lead mb-10">Inter for reading, at weight 300 when it gets big. The system monospace, in capitals, for labels, tags and buttons.</p>
+
+          <div class="border-t border-line">
+            <div class="grid gap-2 border-b border-line py-6 md:grid-cols-[12rem_1fr] md:items-baseline">
+              <p class="font-mono text-xs text-muted">text-display</p>
+              <p class="text-display">Hello, client.</p>
+            </div>
+            <div class="grid gap-2 border-b border-line py-6 md:grid-cols-[12rem_1fr] md:items-baseline">
+              <p class="font-mono text-xs text-muted">text-title</p>
+              <p class="text-title">Agents and software that do real work.</p>
+            </div>
+            <div class="grid gap-2 border-b border-line py-6 md:grid-cols-[12rem_1fr] md:items-baseline">
+              <p class="font-mono text-xs text-muted">text-heading</p>
+              <p class="text-heading">Business agents on WhatsApp</p>
+            </div>
+            <div class="grid gap-2 border-b border-line py-6 md:grid-cols-[12rem_1fr] md:items-baseline">
+              <p class="font-mono text-xs text-muted">lead</p>
+              <p class="lead">A few kinds of things we build for our clients, and for ourselves.</p>
+            </div>
+            <div class="grid gap-2 border-b border-line py-6 md:grid-cols-[12rem_1fr] md:items-baseline">
+              <p class="font-mono text-xs text-muted">body</p>
+              <p class="max-w-2xl">Your team asks in plain words. The agent answers from your systems and runs the task. Read more in <a class="link" href="#components">the components</a>.</p>
+            </div>
+            <div class="grid gap-2 border-b border-line py-6 md:grid-cols-[12rem_1fr] md:items-baseline">
+              <p class="font-mono text-xs text-muted">eyebrow</p>
+              <p class="eyebrow">AI agents · Automation · Software</p>
+            </div>
+            <div class="grid gap-2 border-b border-line py-6 md:grid-cols-[12rem_1fr] md:items-baseline">
+              <p class="font-mono text-xs text-muted">tag</p>
+              <p><span class="tag">macOS · Swift</span></p>
+            </div>
+            <div class="grid gap-2 border-b border-line py-6 md:grid-cols-[12rem_1fr] md:items-baseline">
+              <p class="font-mono text-xs text-muted">code</p>
+              <p>Run <code class="code">devmachine sync</code> to apply it.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="shape" class="border-t border-line py-20">
+        <div class="frame">
+          <p class="eyebrow mb-4">04 / Shape</p>
+          <h2 class="text-title mb-4">Straight edges, thin lines.</h2>
+          <p class="lead mb-10">Four rules give the sites their look. Keep them and a new screen fits in.</p>
+          <div class="grid-cards">
+            <div class="card"><span class="tag">01</span><h3 class="text-heading">No rounded corners</h3><p class="text-sm text-muted">Buttons, cards and inputs are square. Only the terminal is rounded, like a real window.</p></div>
+            <div class="card"><span class="tag">02</span><h3 class="text-heading">Lines, not shadows</h3><p class="text-sm text-muted">A 1px <code class="code">border-line</code> separates things. Cards in a grid share their borders.</p></div>
+            <div class="card"><span class="tag">03</span><h3 class="text-heading">One frame</h3><p class="text-sm text-muted">Content sits in <code class="code">.frame</code>: 72rem wide, 1.5rem of side padding.</p></div>
+            <div class="card"><span class="tag">04</span><h3 class="text-heading">Color is rare</h3><p class="text-sm text-muted">Ink and paper do the work. Blue marks a tag or a focus ring, never a whole surface.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="components" class="border-t border-line py-20">
+        <div class="frame">
+          <p class="eyebrow mb-4">05 / Components</p>
+          <h2 class="text-title mb-4">The parts.</h2>
+          <p class="lead mb-12">Each one is a class from <code class="code">theme.css</code>. Tailwind utilities win over them, so you can adjust one in place.</p>
+
+          <div class="flex flex-col gap-14">
+            <div>
+              <p class="label mb-4">Buttons · btn, btn-primary, btn-ghost, btn-outline, btn-danger, btn-sm</p>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button class="btn btn-primary" type="button">Talk to us</button>
+                <button class="btn btn-ghost" type="button">See what we do</button>
+                <button class="btn btn-outline" type="button">View on GitHub</button>
+                <button class="btn btn-danger" type="button">Delete</button>
+                <button class="btn btn-primary" type="button" disabled>Disabled</button>
+                <button class="btn btn-ghost btn-sm" type="button">Small</button>
+              </div>
+            </div>
+
+            <div>
+              <p class="label mb-4">Badges · badge, badge-success, badge-warning, badge-danger, badge-accent</p>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="badge">Idle</span>
+                <span class="badge badge-success">Running</span>
+                <span class="badge badge-warning">Pending</span>
+                <span class="badge badge-danger">Failed</span>
+                <span class="badge badge-accent">New</span>
+              </div>
+            </div>
+
+            <div>
+              <p class="label mb-4">Cards · grid-cards with card</p>
+              <div class="grid-cards">
+                <div class="card"><span class="tag">Agents</span><h3 class="text-heading">Business agents on WhatsApp</h3><p class="text-sm text-muted">Your team asks in plain words. The agent answers from your systems.</p></div>
+                <div class="card"><span class="tag">Finance</span><h3 class="text-heading">Payments and bank links</h3><p class="text-sm text-muted">Bills, payments and statements matched up, with alerts.</p></div>
+                <a class="card" href="#components"><span class="tag">Link</span><h3 class="text-heading">A card can be a link</h3><p class="text-sm text-muted">Put the class on an anchor and it darkens on hover.</p></a>
+              </div>
+            </div>
+
+            <div>
+              <p class="label mb-4">Panel · panel</p>
+              <div class="panel flex flex-wrap items-center justify-between gap-6">
+                <h3 class="text-title">Have a job for an agent?</h3>
+                <div class="flex flex-wrap gap-2.5">
+                  <a class="btn btn-primary" href="#components">WhatsApp</a>
+                  <a class="btn btn-ghost" href="#components">Email</a>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <p class="label mb-4">Forms · field, label, input, hint, check</p>
+              <form class="grid max-w-3xl gap-5 md:grid-cols-2" onsubmit="return false">
+                <div class="field">
+                  <label class="label" for="demo-name">Name</label>
+                  <input class="input" id="demo-name" type="text" placeholder="Ada Lovelace">
+                </div>
+                <div class="field">
+                  <label class="label" for="demo-email">Email</label>
+                  <input class="input" id="demo-email" type="email" value="ada@" aria-invalid="true" aria-describedby="demo-email-hint">
+                  <p class="hint hint-danger" id="demo-email-hint">Enter a full email address.</p>
+                </div>
+                <div class="field">
+                  <label class="label" for="demo-kind">Kind of work</label>
+                  <select class="input" id="demo-kind">
+                    <option>An agent</option>
+                    <option>An app</option>
+                    <option>A server</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="label" for="demo-note">Note</label>
+                  <textarea class="input" id="demo-note" rows="1" placeholder="What should it do?"></textarea>
+                  <p class="hint">One line is enough to start.</p>
+                </div>
+                <label class="flex items-center gap-2.5 text-sm md:col-span-2">
+                  <input class="check" type="checkbox" checked>
+                  Reply on WhatsApp
+                </label>
+              </form>
+            </div>
+
+            <div>
+              <p class="label mb-4">Table · table</p>
+              <div class="overflow-x-auto">
+                <table class="table">
+                  <thead><tr><th>Machine</th><th>Workspaces</th><th>Status</th></tr></thead>
+                  <tbody>
+                    <tr><td>main</td><td>10</td><td><span class="badge badge-success">Running</span></td></tr>
+                    <tr><td>office</td><td>1</td><td><span class="badge badge-warning">Pending</span></td></tr>
+                    <tr><td>staging</td><td>1</td><td><span class="badge">Idle</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div>
+              <p class="label mb-4">Callouts · callout, callout-warning, callout-danger</p>
+              <div class="flex flex-col gap-3">
+                <div class="callout"><p class="text-sm">A note the reader should not miss.</p></div>
+                <div class="callout callout-warning"><p class="text-sm">This needs a manual step after a rebuild.</p></div>
+                <div class="callout callout-danger"><p class="text-sm">This deletes the workspace and its data.</p></div>
+              </div>
+            </div>
+
+            <div>
+              <p class="label mb-4">Terminal · terminal, terminal-prompt, terminal-comment</p>
+              <pre class="terminal"><span class="terminal-comment"># one machine, a workspace per project</span>
+<span class="terminal-prompt">$</span> devmachine machines add --address vps.example.com
+<span class="terminal-prompt">$</span> devmachine packages add docker
+<span class="terminal-prompt">$</span> devmachine sync
+<span class="terminal-comment">✓ live in seconds</span></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="dark-band py-20">
+        <div class="frame">
+          <p class="eyebrow mb-4">06 / Dark band</p>
+          <h2 class="text-title mb-4">A dark section on any page.</h2>
+          <p class="lead mb-10">Wrap a section in <code class="code">.dark-band</code>. Every token inside it takes its dark value, so the same components just work.</p>
+          <div class="grid-cards mb-8">
+            <a class="card" href="#components"><span class="tag">CLI · Go</span><h3 class="text-heading">devmachine</h3><p class="text-sm text-muted">Run your own data center on any machine you own.</p></a>
+            <a class="card" href="#components"><span class="tag">macOS · Swift</span><h3 class="text-heading">Amaz Shot</h3><p class="text-sm text-muted">A free menu bar screenshot app.</p></a>
+            <div class="card"><span class="badge badge-success">Running</span><h3 class="text-heading">Same badge, dark value</h3><p class="text-sm text-muted">No extra class needed.</p></div>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <a class="btn btn-primary" href="#install">Start using it</a>
+            <a class="btn btn-ghost" href="/designsystem/theme.css">Read theme.css</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-line py-8 text-[13px] text-muted">
+      <div class="frame flex flex-wrap justify-between gap-4">
+        <p>Code Consultants design system · built on Tailwind CSS v4</p>
+        <p><a class="link" href="/">nossomos.cc</a> · <a class="link" href="https://mydevmachine.sh/">mydevmachine.sh</a></p>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById("theme-toggle").addEventListener("click", () => {
+        const root = document.documentElement;
+        const systemDark = matchMedia("(prefers-color-scheme: dark)").matches;
+        const current = root.dataset.theme || (systemDark ? "dark" : "light");
+        const next = current === "dark" ? "light" : "dark";
+        root.dataset.theme = next;
+        try { localStorage.setItem("ds-theme", next); } catch {}
+      });
+    </script>
+  </body>
+</html>

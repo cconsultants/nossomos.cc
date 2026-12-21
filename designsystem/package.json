@@ -1,0 +1,12 @@
+{
+  "name": "codeconsultants-designsystem",
+  "private": true,
+  "scripts": {
+    "build": "tailwindcss -i build.css -o ds.css --minify",
+    "dev": "tailwindcss -i build.css -o ds.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}
