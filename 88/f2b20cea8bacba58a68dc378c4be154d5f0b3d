@@ -1,0 +1,25 @@
+index.html
+  s_43b9f67328a6fb::t_2a1592f9cb5448 108,138,201-204,314
+llms-full.txt
+  s_43b9f67328a6fb::t_9cc8ce65bea1ca 19,34
+llms.txt
+  s_43b9f67328a6fb::t_2f997212d98111 19,34
+styles.css
+  s_43b9f67328a6fb::t_69b380582ef0e8 438-439
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "88f2b20cea8bacba58a68dc378c4be154d5f0b3d",
+  "prompts": {},
+  "sessions": {
+    "s_43b9f67328a6fb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5ee5fcae-dff1-4c98-b43e-fb281b47f995",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Djalma Araújo <djalma@nossomos.cc>"
+    }
+  }
+}
