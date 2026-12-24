@@ -4,15 +4,15 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Design system — Code Consultants</title>
-    <meta name="description" content="The tokens and components behind nossomos.cc, mydevmachine.sh and emissornfe.dev, built on Tailwind CSS v4.">
+    <meta name="description" content="The tokens and components behind nossomos.cc, mydevmachine.sh, emissornfe.dev and assinaturadigital.dev, built on Tailwind CSS v4.">
     <link rel="canonical" href="https://nossomos.cc/designsystem/">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/designsystem/ds.css?v=2">
-    <script src="/designsystem/ds.js?v=2" defer></script>
+    <link rel="stylesheet" href="/designsystem/ds.css?v=3">
+    <script src="/designsystem/ds.js?v=3" defer></script>
     <script>
       try {
         const stored = localStorage.getItem("ds-theme");
@@ -31,6 +31,8 @@
             <a class="nav-link" href="#color">Color</a>
             <a class="nav-link" href="#type">Type</a>
             <a class="nav-link" href="#components">Components</a>
+            <a class="nav-link" href="#screens">Screens</a>
+            <a class="nav-link" href="#lessons">Lessons</a>
             <a class="nav-link" href="#icons">Icons</a>
           </nav>
           <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch between light and dark">
@@ -44,6 +46,8 @@
         <a class="nav-link" href="#color">Color</a>
         <a class="nav-link" href="#type">Type</a>
         <a class="nav-link" href="#components">Components</a>
+        <a class="nav-link" href="#screens">Screens</a>
+        <a class="nav-link" href="#lessons">Lessons</a>
         <a class="nav-link" href="#icons">Icons</a>
       </nav>
     </header>
@@ -51,10 +55,10 @@
     <main id="main">
       <div class="grid-backdrop">
         <div class="frame py-24 sm:py-32">
-          <a class="pill mb-7" href="#components"><span class="pill-new">New</span>Icons, tabs, FAQ and more parts →</a>
+          <a class="pill mb-7" href="#screens"><span class="pill-new">New</span>Parts for signed-in screens →</a>
           <p class="eyebrow mb-4">Design system · Tailwind CSS v4</p>
           <h1 class="text-display max-w-4xl">One look for everything we build.</h1>
-          <p class="lead mt-7 text-lg">The colors, type and components behind nossomos.cc, mydevmachine.sh and emissornfe.dev, in one file you can drop into any project.</p>
+          <p class="lead mt-7 text-lg">The colors, type and components behind nossomos.cc, mydevmachine.sh, emissornfe.dev and assinaturadigital.dev, in one file you can drop into any project.</p>
           <div class="mt-9 flex flex-wrap gap-2.5">
             <a class="btn btn-primary" href="#install">Start using it</a>
             <a class="btn btn-ghost" href="/designsystem/theme.css">Read theme.css</a>
@@ -108,8 +112,8 @@
             <div class="bg-card"><div class="h-20 border-b border-line bg-muted"></div><div class="p-4"><p class="font-mono text-sm">muted</p><p class="text-sm text-muted">Secondary text, labels</p><p class="mt-1 font-mono text-xs text-muted">#656871 · #9a9a9a</p></div></div>
             <div class="bg-card"><div class="h-20 border-b border-line bg-line"></div><div class="p-4"><p class="font-mono text-sm">line</p><p class="text-sm text-muted">Every border</p><p class="mt-1 font-mono text-xs text-muted">#dedee3 · #292929</p></div></div>
             <div class="bg-card"><div class="h-20 border-b border-line bg-accent"></div><div class="p-4"><p class="font-mono text-sm">accent</p><p class="text-sm text-muted">Tags, focus, links that matter</p><p class="mt-1 font-mono text-xs text-muted">#1d62a8 · #5aa9e6</p></div></div>
-            <div class="bg-card"><div class="h-20 border-b border-line bg-success"></div><div class="p-4"><p class="font-mono text-sm">success</p><p class="text-sm text-muted">It worked</p><p class="mt-1 font-mono text-xs text-muted">#1a7f37 · #28c840</p></div></div>
-            <div class="bg-card"><div class="h-20 border-b border-line bg-warning"></div><div class="p-4"><p class="font-mono text-sm">warning</p><p class="text-sm text-muted">Needs a look</p><p class="mt-1 font-mono text-xs text-muted">#9a6700 · #e3b341</p></div></div>
+            <div class="bg-card"><div class="h-20 border-b border-line bg-success"></div><div class="p-4"><p class="font-mono text-sm">success</p><p class="text-sm text-muted">It worked</p><p class="mt-1 font-mono text-xs text-muted">#16702d · #28c840</p></div></div>
+            <div class="bg-card"><div class="h-20 border-b border-line bg-warning"></div><div class="p-4"><p class="font-mono text-sm">warning</p><p class="text-sm text-muted">Needs a look</p><p class="mt-1 font-mono text-xs text-muted">#855800 · #e3b341</p></div></div>
             <div class="bg-card"><div class="h-20 border-b border-line bg-danger"></div><div class="p-4"><p class="font-mono text-sm">danger</p><p class="text-sm text-muted">Errors, destructive actions</p><p class="mt-1 font-mono text-xs text-muted">#c62828 · #ff6b6b</p></div></div>
           </div>
         </div>
@@ -164,7 +168,7 @@
           <h2 class="text-title mb-4">Straight edges, thin lines.</h2>
           <p class="lead mb-10">Four rules give the sites their look. Keep them and a new screen fits in.</p>
           <div class="grid-cards">
-            <div class="card"><span class="tag">01</span><h3 class="text-heading">No rounded corners</h3><p class="text-sm text-muted">Buttons, cards and inputs are square. Only the terminal is rounded, like a real window.</p></div>
+            <div class="card"><span class="tag">01</span><h3 class="text-heading">No rounded corners</h3><p class="text-sm text-muted">Buttons, cards and inputs are square. The terminal is rounded, like a real window, and so are the pill and the radio button.</p></div>
             <div class="card"><span class="tag">02</span><h3 class="text-heading">Lines, not shadows</h3><p class="text-sm text-muted">A 1px <code class="code">border-line</code> separates things. Cards in a grid share their borders.</p></div>
             <div class="card"><span class="tag">03</span><h3 class="text-heading">One frame</h3><p class="text-sm text-muted">Content sits in <code class="code">.frame</code>: 72rem wide, 1.5rem of side padding.</p></div>
             <div class="card"><span class="tag">04</span><h3 class="text-heading">Color is rare</h3><p class="text-sm text-muted">Ink and paper do the work. Blue marks a tag or a focus ring, never a whole surface.</p></div>
@@ -223,7 +227,7 @@
             </div>
 
             <div>
-              <p class="label mb-4">Forms · new here · field, label, input, hint, check</p>
+              <p class="label mb-4">Forms · new here · field, label, input, hint, choice, check</p>
               <form class="grid max-w-3xl gap-5 md:grid-cols-2" onsubmit="return false">
                 <div class="field">
                   <label class="label" for="demo-name">Name</label>
@@ -247,10 +251,20 @@
                   <textarea class="input" id="demo-note" rows="1" placeholder="What should it do?"></textarea>
                   <p class="hint">One line is enough to start.</p>
                 </div>
-                <label class="flex items-center gap-2.5 text-sm md:col-span-2">
-                  <input class="check" type="checkbox" checked>
-                  Reply on WhatsApp
-                </label>
+                <div class="field">
+                  <label class="label" for="demo-file">Contract</label>
+                  <input class="input" id="demo-file" type="file">
+                </div>
+                <div class="field">
+                  <label class="label" for="demo-fixed">Account</label>
+                  <input class="input" id="demo-fixed" type="text" value="Northwind" readonly>
+                </div>
+                <label class="choice"><input class="check" type="checkbox" checked> Reply on WhatsApp</label>
+                <fieldset class="flex flex-wrap gap-6">
+                  <legend class="label mb-2">Pick one</legend>
+                  <label class="choice"><input class="check" type="radio" name="demo-mode" checked> Test</label>
+                  <label class="choice"><input class="check" type="radio" name="demo-mode"> Live</label>
+                </fieldset>
               </form>
             </div>
 
@@ -269,9 +283,10 @@
             </div>
 
             <div>
-              <p class="label mb-4">Callouts · new here · callout, callout-warning, callout-danger</p>
+              <p class="label mb-4">Callouts · new here · callout, callout-success, callout-warning, callout-danger</p>
               <div class="flex flex-col gap-3">
                 <div class="callout"><p class="text-sm">A note the reader should not miss.</p></div>
+                <div class="callout callout-success"><p class="text-sm">The document was sent.</p></div>
                 <div class="callout callout-warning"><p class="text-sm">This needs a manual step after a rebuild.</p></div>
                 <div class="callout callout-danger"><p class="text-sm">This deletes the workspace and its data.</p></div>
               </div>
@@ -361,9 +376,135 @@ api      1 session    idle</span>
         </div>
       </section>
 
+      <section id="screens" class="border-t border-line py-20">
+        <div class="frame">
+          <p class="eyebrow mb-4">06 / Signed-in screens</p>
+          <h2 class="text-title mb-4">The parts of a panel.</h2>
+          <p class="lead mb-12">They come from the panels of Emissor NFE and Assinatura Digital.</p>
+
+          <div class="flex flex-col gap-14">
+            <div>
+              <p class="label mb-4">App shell and page head · from emissornfe.dev and assinaturadigital.dev · app-shell, app-topbar, app-side, app-side-head, app-side-link, app-main, page-head</p>
+              <div class="app-shell min-h-0 border border-line">
+                <div class="app-topbar static"><span class="brand text-lg">Product</span><span class="hint">ada@example.com</span></div>
+                <nav class="app-side" aria-label="Example menu">
+                  <p class="app-side-head">Documents</p>
+                  <a class="app-side-link" href="#screens">Overview</a>
+                  <a class="app-side-link" href="#screens" aria-current="page">Contracts</a>
+                  <p class="app-side-head">Company</p>
+                  <a class="app-side-link" href="#screens">Certificate</a>
+                </nav>
+                <div class="app-main pb-10">
+                  <div class="page-head"><div><p class="eyebrow mb-2">Document</p><h3 class="text-title">Service contract</h3></div><button class="btn btn-ghost btn-sm" type="button">Download</button></div>
+                  <nav class="tab-links mt-6" aria-label="Example tabs"><a href="#screens" aria-current="page">Details</a><a href="#screens">Signers</a><a href="#screens">Log</a></nav>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <p class="label mb-4">Numbers · from emissornfe.dev and assinaturadigital.dev · stat inside grid-cards</p>
+              <div class="grid-cards">
+                <div class="card"><span class="label">Credits</span><span class="stat">1,240</span><p class="hint">Enough for 1,240 documents.</p></div>
+                <div class="card"><span class="label">Waiting</span><span class="stat">3</span><p class="hint">Oldest: 2 days.</p></div>
+                <div class="card"><span class="label">Finished this month</span><span class="stat">87</span><p class="hint">12 more than last month.</p></div>
+              </div>
+            </div>
+
+            <div>
+              <p class="label mb-4">Data list · from emissornfe.dev and assinaturadigital.dev · data on a dl</p>
+              <dl class="data max-w-3xl">
+                <dt>Created</dt><dd>December 23, 2026, 11:25 PM</dd>
+                <dt>Status</dt><dd><span class="badge badge-warning">Waiting</span></dd>
+                <dt>SHA-256</dt><dd class="font-mono text-sm">4bdb7d4ed6b23431104b4794812bf426d7415378429052de7d9aa06031039ce1</dd>
+              </dl>
+            </div>
+
+            <div>
+              <p class="label mb-4">Setup list · from emissornfe.dev and assinaturadigital.dev · checklist</p>
+              <ul class="checklist max-w-3xl">
+                <li><span class="badge badge-success">Done</span><div><p>Company details</p><p class="hint">Name and address are filled in.</p></div><a class="link text-sm" href="#screens">Edit</a></li>
+                <li><span class="badge badge-warning">Missing</span><div><p>Certificate</p><p class="hint">Send the file, or a link to your accountant.</p></div><a class="link text-sm" href="#screens">Send</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <p class="label mb-4">Copy line · from emissornfe.dev and assinaturadigital.dev · copy-line · needs ds.js</p>
+              <div class="copy-line max-w-3xl"><code>https://app.example.com/c/7Qm2</code><button class="btn btn-ghost btn-sm" type="button" data-copy-value="https://app.example.com/c/7Qm2">Copy</button></div>
+              <p class="hint mt-3">Put the link on the page as text. The button only saves a step.</p>
+            </div>
+
+            <div>
+              <p class="label mb-4">Fold · from emissornfe.dev and assinaturadigital.dev · fold on a details</p>
+              <details class="fold max-w-3xl"><summary>Replace the certificate</summary><p class="text-sm text-muted">The form goes here. It stays closed while the current certificate works.</p></details>
+            </div>
+
+            <div>
+              <p class="label mb-4">Filter chips · from emissornfe.dev · chips, chip</p>
+              <fieldset class="chips"><legend class="label mb-2">Status</legend>
+                <label class="chip"><input type="radio" name="demo-chip" checked>All</label>
+                <label class="chip"><input type="radio" name="demo-chip">Waiting</label>
+                <label class="chip"><input type="radio" name="demo-chip">Finished</label>
+              </fieldset>
+            </div>
+
+            <div>
+              <p class="label mb-4">Table with numbers and pages · from emissornfe.dev and assinaturadigital.dev · table-wrap, num, pager</p>
+              <div class="table-wrap">
+                <table class="table">
+                  <thead><tr><th>Entry</th><th>Date</th><th class="num">Credits</th></tr></thead>
+                  <tbody><tr><td>Purchase</td><td>2026-12-20</td><td class="num">+1,000</td></tr><tr><td>Document finished</td><td>2026-12-23</td><td class="num">-1</td></tr></tbody>
+                </table>
+              </div>
+              <div class="pager mt-4"><span>1 to 2 of 48</span><span class="flex gap-2"><button class="btn btn-ghost btn-sm" type="button" disabled>Previous</button><button class="btn btn-ghost btn-sm" type="button">Next</button></span></div>
+            </div>
+
+            <div>
+              <p class="label mb-4">Steps and price · from emissornfe.dev and assinaturadigital.dev · steps, price</p>
+              <div class="grid-cards steps mb-8">
+                <div class="card"><h3 class="text-heading">Send the file</h3><p class="text-sm text-muted">A PDF, or text you write.</p></div>
+                <div class="card"><h3 class="text-heading">People sign</h3><p class="text-sm text-muted">Each one gets a link.</p></div>
+                <div class="card"><h3 class="text-heading">Download it</h3><p class="text-sm text-muted">With the log at the end.</p></div>
+              </div>
+              <span class="price">R$ 0,50</span><p class="hint mt-2">per finished document</p>
+            </div>
+
+            <div>
+              <p class="label mb-4">Divider and danger panel · from emissornfe.dev and assinaturadigital.dev · divider, panel-danger</p>
+              <div class="max-w-xl"><p class="divider mb-6">or</p>
+                <div class="panel panel-danger"><h3 class="text-heading">Close the account</h3><p class="hint mt-1 mb-4">Say what is lost before the button.</p><button class="btn btn-danger btn-sm" type="button">Close account</button></div></div>
+            </div>
+
+            <div>
+              <p class="label mb-4">Drawer · from the emissornfe.dev help assistant · drawer, drawer-head, drawer-body · needs ds.js</p>
+              <button class="btn btn-ghost" type="button" data-drawer="demo-drawer">Open the drawer</button>
+              <p class="hint mt-3">It does not cover the page, so people can read the answer and fill in the form.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="lessons" class="border-t border-line py-20">
+        <div class="frame">
+          <p class="eyebrow mb-4">07 / Lessons</p>
+          <h2 class="text-title mb-4">What two products taught us.</h2>
+          <p class="lead mb-10">Each rule comes from something we got wrong first, or had to fix on a real screen.</p>
+          <div class="grid-cards steps">
+            <div class="card"><h3 class="text-heading">Check the contrast on every surface</h3><p class="text-sm text-muted">Our amber and green passed on white and failed on paper. Small text needs 4.5:1 on canvas, card and sunken.</p></div>
+            <div class="card"><h3 class="text-heading">A field needs a visible border</h3><p class="text-sm text-muted">The border of a field is <code class="code">muted</code>, which passes 3:1. <code class="code">line</code> is only for things you do not click.</p></div>
+            <div class="card"><h3 class="text-heading">Round means one, square means many</h3><p class="text-sm text-muted">A radio button is round and a checkbox is square, so people know how many they can pick.</p></div>
+            <div class="card"><h3 class="text-heading">Fold what is done</h3><p class="text-sm text-muted">Once a certificate is in place, the upload form closes. The page shows the result and one line to replace it.</p></div>
+            <div class="card"><h3 class="text-heading">Show what was created</h3><p class="text-sm text-muted">A link, a key or an invite stays in a list with its date, its state and a button to revoke it. Say so when a secret appears only once.</p></div>
+            <div class="card"><h3 class="text-heading">Say the state in words</h3><p class="text-sm text-muted">A badge has a dot, a color and a word. The word alone must be enough.</p></div>
+            <div class="card"><h3 class="text-heading">Work without JavaScript</h3><p class="text-sm text-muted">Forms, folds and filters are plain HTML. JavaScript adds extras, such as copy and the drawer.</p></div>
+            <div class="card"><h3 class="text-heading">Let buttons wrap</h3><p class="text-sm text-muted">On a narrow screen a long label breaks into two lines. It never pushes the page sideways.</p></div>
+            <div class="card"><h3 class="text-heading">Leave room for a finger</h3><p class="text-sm text-muted">A link that stands alone is at least 24px tall. On a touch screen an icon button is 44px.</p></div>
+          </div>
+        </div>
+      </section>
+
       <section id="icons" class="border-t border-line py-20">
         <div class="frame">
-          <p class="eyebrow mb-4">06 / Icons</p>
+          <p class="eyebrow mb-4">08 / Icons</p>
           <h2 class="text-title mb-4">Thin lines, one weight.</h2>
           <p class="lead mb-10">The set from the mydevmachine.sh guides, plus the ones every interface needs. Each is a 24px line drawing with a 1.6 stroke that takes the text color. To add one, keep those three things.</p>
           <div class="grid-cards grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))]">
@@ -378,7 +519,7 @@ api      1 session    idle</span>
 
       <section id="text" class="border-t border-line py-20">
         <div class="frame">
-          <p class="eyebrow mb-4">07 / Long text</p>
+          <p class="eyebrow mb-4">09 / Long text</p>
           <h2 class="text-title mb-4">For docs and articles.</h2>
           <p class="lead mb-10">From the mydevmachine.sh docs. Wrap rendered Markdown in <code class="code">.prose-doc</code> and plain tags get the right look.</p>
           <div class="panel">
@@ -406,7 +547,7 @@ api      1 session    idle</span>
 
       <section id="backdrops" class="border-t border-line py-20">
         <div class="frame">
-          <p class="eyebrow mb-4">08 / Backdrops</p>
+          <p class="eyebrow mb-4">10 / Backdrops</p>
           <h2 class="text-title mb-4">Two quiet backgrounds.</h2>
           <p class="lead mb-10">For a hero, never for a whole page. Both fade out at the edges.</p>
           <div class="grid gap-6 md:grid-cols-2">
@@ -416,9 +557,21 @@ api      1 session    idle</span>
         </div>
       </section>
 
+      <section id="marks" class="border-t border-line py-20">
+        <div class="frame">
+          <p class="eyebrow mb-4">11 / Product marks</p>
+          <h2 class="text-title mb-4">One color, straight cuts.</h2>
+          <p class="lead mb-10">A product mark is one flat shape next to its name. It takes the text color, so it works in both themes. Use <code class="code">brand-lockup</code> with the file and its ratio.</p>
+          <div class="grid-cards grid-cols-[repeat(auto-fit,minmax(min(100%,20rem),1fr))]">
+            <div class="card gap-4 p-8"><span class="brand-lockup" role="img" aria-label="Emissor NFE" style="--brand-src:url(/images/brands/emissornfe.svg);--brand-ratio:674/110"></span><p class="text-sm text-muted">The mark of December 2026. It replaces the receipt drawing.</p><p class="text-sm"><a class="link" href="https://emissornfe.dev/">emissornfe.dev</a> · <a class="link" href="/images/brands/emissornfe.svg">SVG</a></p></div>
+            <div class="card gap-4 p-8"><span class="brand-lockup" role="img" aria-label="Assinatura Digital" style="--brand-src:url(/images/brands/assinaturadigital.svg);--brand-ratio:931/110"></span><p class="text-sm text-muted">A check over the line where people sign.</p><p class="text-sm"><a class="link" href="https://assinaturadigital.dev/">assinaturadigital.dev</a> · <a class="link" href="/images/brands/assinaturadigital.svg">SVG</a></p></div>
+          </div>
+        </div>
+      </section>
+
       <section class="dark-band py-20">
         <div class="frame">
-          <p class="eyebrow mb-4">09 / Dark band</p>
+          <p class="eyebrow mb-4">12 / Dark band</p>
           <h2 class="text-title mb-4">A dark section on any page.</h2>
           <p class="lead mb-10">Wrap a section in <code class="code">.dark-band</code>. Every token inside it takes its dark value, so the same components just work.</p>
           <div class="grid-cards mb-8">
@@ -452,17 +605,26 @@ api      1 session    idle</span>
           <a href="#color">Color</a>
           <a href="#type">Type</a>
           <a href="#components">Components</a>
+          <a href="#screens">Signed-in screens</a>
+          <a href="#lessons">Lessons</a>
           <a href="#icons">Icons</a>
+          <a href="#marks">Product marks</a>
         </div>
         <div class="footer-col">
           <p class="footer-head">Used by</p>
           <a href="/">nossomos.cc</a>
           <a href="https://mydevmachine.sh/">mydevmachine.sh</a>
           <a href="https://emissornfe.dev/">emissornfe.dev</a>
+          <a href="https://assinaturadigital.dev/">assinaturadigital.dev</a>
         </div>
       </div>
       <div class="frame footer-note">Code Consultants design system · built on <a class="link" href="https://tailwindcss.com/">Tailwind CSS</a></div>
     </footer>
+
+    <dialog class="drawer" id="demo-drawer" aria-label="Help">
+      <div class="drawer-head"><p class="text-heading">Help</p><button class="btn btn-ghost btn-sm" type="button" data-drawer-close>Close</button></div>
+      <div class="drawer-body"><p class="text-sm">Answers go here. Esc closes it and the focus goes back to the button.</p></div>
+    </dialog>
 
     <dialog class="shot-viewer" id="shot-viewer" aria-label="Image viewer">
       <form class="shot-viewer-close" method="dialog"><button class="btn btn-ghost btn-sm" type="submit">Close</button></form>

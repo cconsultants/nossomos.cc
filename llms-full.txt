@@ -16,6 +16,7 @@ We design, build and run AI agents plugged into the tools a business already use
 ## Products
 
 - [Emissor NFE](https://emissornfe.dev/): Brazilian service invoices (NFS-e) by API, web panel or AI assistant (MCP). Pay per invoice, no monthly fee.
+- [Assinatura Digital](https://assinaturadigital.dev/): electronic signatures for Brazil by API, web panel or AI assistant (MCP). Each finished document is sealed with an ICP-Brasil certificate. Pay per finished document, no monthly fee.
 - [CRM4 School](https://app.crm4.school/): a complete CRM for schools.
 - [Amazshot](https://amazshot.cloud/): free Mac screenshot app, with Amazshot Cloud for share links.
 

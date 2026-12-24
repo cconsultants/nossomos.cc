@@ -73,3 +73,25 @@ document.querySelectorAll("[data-shot]").forEach((trigger) => {
     if (event.target === viewer) viewer.close();
   });
 });
+
+document.querySelectorAll("[data-copy-value]").forEach((button) => {
+  const label = button.textContent;
+  button.addEventListener("click", async () => {
+    await navigator.clipboard.writeText(button.dataset.copyValue);
+    button.textContent = button.dataset.copied || "Copied";
+    setTimeout(() => (button.textContent = label), 1500);
+  });
+});
+
+document.querySelectorAll("[data-drawer]").forEach((opener) => {
+  const drawer = document.getElementById(opener.dataset.drawer);
+  const close = () => {
+    drawer.close();
+    opener.focus();
+  };
+  opener.addEventListener("click", () => drawer.show());
+  drawer.querySelector("[data-drawer-close]").addEventListener("click", close);
+  drawer.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") close();
+  });
+});

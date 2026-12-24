@@ -194,8 +194,16 @@ html { scroll-snap-type: y proximity; }
   text-decoration: none;
 }
 
-.logos .logo-emissor-mark { width: 17px; height: 24px; }
-.logos .logo-emissor-word { width: 116px; height: 20px; }
+.logo-emissor-mark { width: 17px; height: 24px; }
+.logo-emissor-word { width: 116px; height: 20px; }
+.logo-assinatura-mark { width: 21px; height: 21px; }
+.logo-assinatura-word { width: 162px; height: 20px; }
+.product-name { display: flex; align-items: center; gap: .625rem; }
+.product-name svg { flex: none; }
+.product-name .logo-emissor-mark { width: 23px; height: 33px; }
+.product-name .logo-emissor-word { width: 157px; height: 27px; }
+.product-name .logo-assinatura-mark { width: 28px; height: 28px; }
+.product-name .logo-assinatura-word { width: 218px; height: 27px; }
 .logos .logo-amazshot-mark { width: 22px; height: 22px; }
 
 .logo-leadvantage {
@@ -271,7 +279,7 @@ section h2 {
 }
 
 .featured h3 {
-  margin: 0 0 .75rem;
+  margin: .75rem 0;
   font-size: 32px;
   font-weight: 300;
   letter-spacing: -.03em;
@@ -293,7 +301,7 @@ section h2 {
 }
 
 .terminal .p { color: #28c840; }
-.terminal .c { color: #5b5d64; }
+.terminal .c { color: #8b8d94; }
 
 .cases {
   display: grid;
@@ -355,7 +363,7 @@ footer {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) repeat(4, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1.5fr) repeat(5, minmax(0, 1fr));
   gap: 2.5rem 2rem;
 }
 
@@ -391,6 +399,10 @@ footer {
 section:not(.dark) .featured { border-color: var(--line); background: var(--card); }
 section:not(.dark) .featured p { color: var(--muted); }
 section:not(.dark) .featured .tag { color: var(--accent); }
+
+@media (max-width: 1100px) {
+  .footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 
 @media (max-width: 860px) {
   .footer-grid { grid-template-columns: 1fr 1fr; }
